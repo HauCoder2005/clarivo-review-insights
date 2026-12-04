@@ -7,7 +7,7 @@
 <br>
 
 <p>
-  <a href="#-quick-start"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="https://huggingface.co/Qwen/Qwen3.5-2B"><img src="https://img.shields.io/badge/model-Qwen3.5--2B-6D28D9?style=for-the-badge&logo=huggingface&logoColor=white" alt="Model Qwen3.5-2B"></a>
   <a href="https://huggingface.co/datasets/visolex/ViSFD"><img src="https://img.shields.io/badge/dataset-UIT--ViSFD-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Dataset UIT-ViSFD"></a>
   <img src="https://img.shields.io/badge/status-in%20development-F59E0B?style=for-the-badge" alt="Status: in development">
@@ -15,13 +15,13 @@
 </p>
 
 <p>
-  <a href="#-why-clarivo"><b>Why</b></a> ·
-  <a href="#-features"><b>Features</b></a> ·
-  <a href="#-architecture"><b>Architecture</b></a> ·
-  <a href="#-quick-start"><b>Quick start</b></a> ·
+  <a href="#why-clarivo"><b>Why</b></a> ·
+  <a href="#features"><b>Features</b></a> ·
+  <a href="#architecture"><b>Architecture</b></a> ·
+  <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="docs/"><b>Docs</b></a> ·
   <a href="docs/tasks/README.md"><b>Tasks</b></a> ·
-  <a href="#-tóm-tắt-tiếng-việt"><b>Tiếng Việt</b></a>
+  <a href="#tom-tat-tieng-viet"><b>Tiếng Việt</b></a>
 </p>
 
 </div>
@@ -43,7 +43,9 @@
 
 ---
 
-## 💡 Why Clarivo
+<a id="why-clarivo"></a>
+
+## <img src="docs/assets/icons/lightbulb.svg" width="28" height="28" alt=""> Why Clarivo
 
 > A phone shop on Tiki has **3,000 reviews** and a **4.6★** average, yet sales of one model keep dropping.
 > Nobody can read 3,000 reviews, and the star rating hides the details: *"great screen, but the battery dies by noon"* is still a 4★ review.
@@ -52,8 +54,8 @@ Clarivo reads every review and turns it into structured opinions:
 
 <table>
 <tr>
-<th width="45%">📝 Review in</th>
-<th width="55%">📊 Insight out</th>
+<th width="45%"><img src="docs/assets/icons/message-square-text.svg" width="18" height="18" alt=""> Review in</th>
+<th width="55%"><img src="docs/assets/icons/chart-column.svg" width="18" height="18" alt=""> Insight out</th>
 </tr>
 <tr>
 <td>
@@ -78,66 +80,70 @@ Aggregated over thousands of reviews, the shop owner sees at a glance: **battery
 
 <p align="right"><a href="#readme-top">↑ back to top</a></p>
 
-## ✨ Features
+<a id="features"></a>
+
+## <img src="docs/assets/icons/sparkles.svg" width="28" height="28" alt=""> Features
 
 <table>
 <tr>
 <td width="33%" valign="top">
 
-<h3>🎯 Aspect-level sentiment</h3>
+<h3><img src="docs/assets/icons/target.svg" width="22" height="22" alt=""> Aspect-level sentiment</h3>
 <p>Positive / neutral / negative for 10 aspects in every review, not one score per review.</p>
 </td>
 <td width="33%" valign="top">
 
-<h3>🏷️ Brand comparison</h3>
+<h3><img src="docs/assets/icons/tag.svg" width="22" height="22" alt=""> Brand comparison</h3>
 <p>See how customers perceive each brand on battery, camera, price and service.</p>
 </td>
 <td width="33%" valign="top">
 
-<h3>📈 Time trends</h3>
+<h3><img src="docs/assets/icons/trending-up.svg" width="22" height="22" alt=""> Time trends</h3>
 <p>Aspect sentiment by week and month, so changes are visible early.</p>
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-<h3>🚨 Complaint spike alerts</h3>
+<h3><img src="docs/assets/icons/siren.svg" width="22" height="22" alt=""> Complaint spike alerts</h3>
 <p>Flag aspects whose share of negative reviews jumps suddenly.</p>
 </td>
 <td valign="top">
 
-<h3>⚖️ Product & source comparison</h3>
+<h3><img src="docs/assets/icons/git-compare.svg" width="22" height="22" alt=""> Product & source comparison</h3>
 <p>Product vs product, Tiki vs Shopee vs Lazada.</p>
 </td>
 <td valign="top">
 
-<h3>🔒 Privacy by design</h3>
+<h3><img src="docs/assets/icons/lock.svg" width="22" height="22" alt=""> Privacy by design</h3>
 <p>Reviewer names dropped, phone numbers and emails masked before analysis.</p>
 </td>
 </tr>
 </table>
 
-## 🏗️ Architecture
+<a id="architecture"></a>
+
+## <img src="docs/assets/icons/network.svg" width="28" height="28" alt=""> Architecture
 
 ```mermaid
 flowchart TB
   subgraph DATA["① Data pipeline"]
     direction LR
-    T["Tiki API"] --> C["🕷️ Crawler<br/>python -m crawler"]
+    T["Tiki API"] --> C["Crawler<br/>python -m crawler"]
     SL["Shopee / Lazada HTML"] --> C
-    C --> R[("🗄️ storage/raw")]
+    C --> R[("storage/raw")]
     U["UIT-ViSFD<br/>Hugging Face"] --> R
-    R --> P["🧹 Processing &<br/>Normalization"] --> L["🏷️ Label Studio"]
+    R --> P["Processing &<br/>Normalization"] --> L["Label Studio"]
   end
   subgraph MODEL["② Model"]
     direction LR
-    TR["🧠 Training<br/>Qwen3.5 LoRA / QLoRA<br/>+ baselines"] --> M[("📦 MLflow<br/>registry")]
+    TR["Training<br/>Qwen3.5 LoRA / QLoRA<br/>+ baselines"] --> M[("MLflow<br/>registry")]
   end
   subgraph PRODUCT["③ Product"]
     direction LR
-    API["⚡ FastAPI<br/>/predict /batch"] --> D["📊 Next.js<br/>Dashboard"]
+    API["FastAPI<br/>/predict /batch"] --> D["Next.js<br/>Dashboard"]
   end
-  AF{{"⏱️ Airflow"}}
+  AF{{"Airflow"}}
   DATA ==> MODEL ==> PRODUCT
   AF -. schedules .-> DATA
   AF -. calls .-> PRODUCT
@@ -150,31 +156,33 @@ flowchart TB
 
 | Step | What happens | Input → Output | Status |
 |---|---|---|:---:|
-| 🕷️ **Crawl** | `crawler/` calls Tiki's public JSON API; saves Shopee/Lazada pages with Playwright | category ids / URLs → `storage/tiki/*.jsonl`, `storage/<site>/html/` | ✅ Tiki · 🟡 Shopee/Lazada |
-| 📚 **Load labeled data** | `clarivo.data.uit_loader` downloads UIT-ViSFD | Hugging Face → `storage/uit/raw/*.parquet` | ✅ |
-| 🧹 **Process** | Dedupe, filter empty/short/long reviews, mask PII, NFC, teencode, map to `UnifiedReview` | raw → `storage/processed/`, `storage/uit/processed/` | ✅ |
-| 🏷️ **Label** | ~1,500 new reviews in Label Studio, 200 shared items for Cohen's κ | sampled reviews → labeled set | ⏳ |
-| 🧠 **Train** | Qwen3.5 + LoRA generates the JSON; TF-IDF and PhoBERT baselines | `qwen_*.jsonl`, `cls_*.parquet` → adapters, metrics | 🟡 baseline only |
-| 📦 **Register** | Track runs and models | runs → registered model | ⏳ |
-| ⚡ **Serve** | FastAPI `/predict`, `/batch`, `/health` | text → `[{"aspect", "polarity"}]` | ⏳ |
-| 📊 **Visualize** | Next.js dashboard | API → aspect / brand / time reports | ⏳ |
-| ⏱️ **Automate** | Airflow: crawl → clean → predict → refresh | schedule → fresh insights | ⏳ |
+| **Crawl** | `crawler/` calls Tiki's public JSON API; saves Shopee/Lazada pages with Playwright | category ids / URLs → `storage/tiki/*.jsonl`, `storage/<site>/html/` | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> Tiki · <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> Shopee/Lazada |
+| **Load labeled data** | `clarivo.data.uit_loader` downloads UIT-ViSFD | Hugging Face → `storage/uit/raw/*.parquet` | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> |
+| **Process** | Dedupe, filter empty/short/long reviews, mask PII, NFC, teencode, map to `UnifiedReview` | raw → `storage/processed/`, `storage/uit/processed/` | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> |
+| **Label** | ~1,500 new reviews in Label Studio, 200 shared items for Cohen's κ | sampled reviews → labeled set | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
+| **Train** | Qwen3.5 + LoRA generates the JSON; TF-IDF and PhoBERT baselines | `qwen_*.jsonl`, `cls_*.parquet` → adapters, metrics | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> baseline only |
+| **Register** | Track runs and models | runs → registered model | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
+| **Serve** | FastAPI `/predict`, `/batch`, `/health` | text → `[{"aspect", "polarity"}]` | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
+| **Visualize** | Next.js dashboard | API → aspect / brand / time reports | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
+| **Automate** | Airflow: crawl → clean → predict → refresh | schedule → fresh insights | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
 
-✅ done · 🟡 in progress · ⏳ planned — full detail in [docs/architecture.md](docs/architecture.md)
+<img src="docs/assets/icons/status-done.svg" width="16" height="16" alt=""> done · <img src="docs/assets/icons/status-progress.svg" width="16" height="16" alt=""> in progress · <img src="docs/assets/icons/status-planned.svg" width="16" height="16" alt=""> planned — full detail in [docs/architecture.md](docs/architecture.md)
 
 </details>
 
-## 🧬 Aspect & label schema
+<a id="aspect-schema"></a>
+
+## <img src="docs/assets/icons/tags.svg" width="28" height="28" alt=""> Aspect & label schema
 
 Labels follow **UIT-ViSFD** (verified against the dataset). Each aspect gets one of `positive` · `neutral` · `negative`; a review that mentions none of them maps to `[]`.
 
 | | Aspect | Covers | | Aspect | Covers |
 |:---:|---|---|:---:|---|---|
-| 📱 | `SCREEN` | display, brightness, touch | 🎨 | `DESIGN` | look, build, colors |
-| 📷 | `CAMERA` | photo & video quality | 💰 | `PRICE` | price, value for money |
-| ⚙️ | `FEATURES` | fingerprint, Face ID, Wi-Fi, signal, speakers | ⭐ | `GENERAL` | overall opinion |
-| 🔋 | `BATTERY` | battery life, charging | 🚚 | `SER&ACC` | service, delivery, warranty, accessories |
-| ⚡ | `PERFORMANCE` | speed, gaming, lag, heat | 💾 | `STORAGE` | internal storage, memory card |
+| <img src="docs/assets/icons/smartphone.svg" width="20" height="20" alt=""> | `SCREEN` | display, brightness, touch | <img src="docs/assets/icons/palette.svg" width="20" height="20" alt=""> | `DESIGN` | look, build, colors |
+| <img src="docs/assets/icons/camera.svg" width="20" height="20" alt=""> | `CAMERA` | photo & video quality | <img src="docs/assets/icons/badge-dollar-sign.svg" width="20" height="20" alt=""> | `PRICE` | price, value for money |
+| <img src="docs/assets/icons/settings-2.svg" width="20" height="20" alt=""> | `FEATURES` | fingerprint, Face ID, Wi-Fi, signal, speakers | <img src="docs/assets/icons/star.svg" width="20" height="20" alt=""> | `GENERAL` | overall opinion |
+| <img src="docs/assets/icons/battery-charging.svg" width="20" height="20" alt=""> | `BATTERY` | battery life, charging | <img src="docs/assets/icons/truck.svg" width="20" height="20" alt=""> | `SER&ACC` | service, delivery, warranty, accessories |
+| <img src="docs/assets/icons/gauge.svg" width="20" height="20" alt=""> | `PERFORMANCE` | speed, gaming, lag, heat | <img src="docs/assets/icons/hard-drive.svg" width="20" height="20" alt=""> | `STORAGE` | internal storage, memory card |
 
 <details>
 <summary><b>Training example</b> (instruction format)</summary>
@@ -191,28 +199,32 @@ Labeling rules: [docs/labeling_guideline.md](docs/labeling_guideline.md)
 
 </details>
 
-## 🗂️ Data sources
+<a id="data-sources"></a>
+
+## <img src="docs/assets/icons/database.svg" width="28" height="28" alt=""> Data sources
 
 | Source | How | Size <sub>(surveyed 2026-12-04)</sub> | Labeled | Purpose |
 |---|---|---|:---:|---|
-| <img src="https://img.shields.io/badge/-UIT--ViSFD-FFD21E?logo=huggingface&logoColor=black" alt=""> | Hugging Face `visolex/ViSFD` (fallback: GitHub `LuongPhan/UIT-ViSFD`) | **11,122** comments<br><sub>train 7,786 · dev 1,112 · test 2,224</sub> | ✅ | Main training set |
-| <img src="https://img.shields.io/badge/-Tiki-1A94FF" alt=""> | Public JSON API, `python -m crawler tiki` | **38,274** unique reviews, 783 products<br><sub>17,584 with text · 13,762 after cleaning</sub> | ❌ | New-domain test, labeling pool, trends |
-| <img src="https://img.shields.io/badge/-Shopee-EE4D2D" alt=""> <img src="https://img.shields.io/badge/-Lazada-0F146D" alt=""> | Product pages saved with Playwright | not collected yet | ❌ | Cross-source comparison |
+| <img src="https://img.shields.io/badge/-UIT--ViSFD-FFD21E?logo=huggingface&logoColor=black" alt=""> | Hugging Face `visolex/ViSFD` (fallback: GitHub `LuongPhan/UIT-ViSFD`) | **11,122** comments<br><sub>train 7,786 · dev 1,112 · test 2,224</sub> | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> | Main training set |
+| <img src="https://img.shields.io/badge/-Tiki-1A94FF" alt=""> | Public JSON API, `python -m crawler tiki` | **38,274** unique reviews, 783 products<br><sub>17,584 with text · 13,762 after cleaning</sub> | <img src="docs/assets/icons/status-no.svg" width="18" height="18" alt=""> | New-domain test, labeling pool, trends |
+| <img src="https://img.shields.io/badge/-Shopee-EE4D2D" alt=""> <img src="https://img.shields.io/badge/-Lazada-0F146D" alt=""> | Product pages saved with Playwright | not collected yet | <img src="docs/assets/icons/status-no.svg" width="18" height="18" alt=""> | Cross-source comparison |
 
 > [!NOTE]
 > Raw Tiki files contain duplicate lines (67,415 → 38,274 unique) because two crawler processes once wrote to the same folder; loaders dedupe on read. The phone category has only **154** usable reviews after cleaning, so more phone data is needed before labeling — see [A-07](docs/tasks/A-07-new-sources-survey.md) and [A-10](docs/tasks/A-10-select-for-labeling.md). Full schema: [docs/data_dictionary.md](docs/data_dictionary.md).
 
-## 🧠 Model
+<a id="model"></a>
+
+## <img src="docs/assets/icons/brain-circuit.svg" width="28" height="28" alt=""> Model
 
 **Main model: [`Qwen/Qwen3.5-2B`](https://huggingface.co/Qwen/Qwen3.5-2B)** fine-tuned with LoRA; [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B) with QLoRA if it fits in VRAM (target: RTX 5050, 8 GB).
 
 | | Why Qwen |
 |:---:|---|
-| 🧾 | **Structured output**: generates the JSON list directly, no per-aspect classifier heads |
-| 🔀 | **Many aspects per sentence**: handled naturally (UIT-ViSFD averages ~3 aspects per comment) |
-| 🧩 | **Easy to extend**: new aspect or product category = new instruction and data, same architecture |
-| 📜 | **Apache 2.0** license |
-| 💻 | **Runs locally**: 2B + LoRA (or 4B + 4-bit QLoRA) fits in 8 GB VRAM |
+| <img src="docs/assets/icons/braces.svg" width="20" height="20" alt=""> | **Structured output**: generates the JSON list directly, no per-aspect classifier heads |
+| <img src="docs/assets/icons/layers.svg" width="20" height="20" alt=""> | **Many aspects per sentence**: handled naturally (UIT-ViSFD averages ~3 aspects per comment) |
+| <img src="docs/assets/icons/puzzle.svg" width="20" height="20" alt=""> | **Easy to extend**: new aspect or product category = new instruction and data, same architecture |
+| <img src="docs/assets/icons/scroll-text.svg" width="20" height="20" alt=""> | **Apache 2.0** license |
+| <img src="docs/assets/icons/cpu.svg" width="20" height="20" alt=""> | **Runs locally**: 2B + LoRA (or 4B + 4-bit QLoRA) fits in 8 GB VRAM |
 
 **Results**
 
@@ -224,7 +236,9 @@ Labeling rules: [docs/labeling_guideline.md](docs/labeling_guideline.md)
 | **Qwen3.5-2B + LoRA** | TBD | TBD | main model |
 | Qwen3.5-4B + QLoRA | TBD | TBD | if VRAM allows |
 
-## 🚀 Quick start
+<a id="quick-start"></a>
+
+## <img src="docs/assets/icons/rocket.svg" width="28" height="28" alt=""> Quick start
 
 ```bash
 # 1. Environment
@@ -260,78 +274,86 @@ All options: [crawler/README.md](crawler/README.md)
 > [!TIP]
 > On Python 3.15, `underthesea` has no wheel yet and is skipped automatically; current notebooks do not need it. Setup details and common errors: [notebooks/README.md](notebooks/README.md).
 
-## 📁 Repository structure
+<a id="repository-structure"></a>
+
+## <img src="docs/assets/icons/folder-tree.svg" width="28" height="28" alt=""> Repository structure
 
 <details>
 <summary>Show tree</summary>
 
 ```text
 clarivo-review-insights/
-├── crawler/                  # 🕷️ Data collection: python -m crawler
+├── crawler/                  # Data collection: python -m crawler
 │   ├── core/                 #    settings, models, HTTP client with retry, writers, resume state
 │   ├── common/               #    site profiles + Playwright HTML saver
 │   ├── tiki_crawler/         #    Tiki API, mapper, crawler, categories.json
 │   ├── shopee_crawler/       #    profile + urls.txt
 │   └── lazada_crawler/       #    profile + urls.txt
-├── src/clarivo/              # 📦 Shared library (pip install -e .)
+├── src/clarivo/              # Shared library (pip install -e .)
 │   ├── config.py             #    configs/paths.yaml → absolute paths
 │   ├── aspects.py            #    Aspect / Polarity enums
 │   ├── schemas.py            #    UnifiedReview, AspectLabel
 │   ├── text/                 #    normalize.py, teencode.py
 │   ├── data/                 #    uit_loader, uit_labels, tiki_loader, sampling, export
 │   └── baselines/            #    TF-IDF + LR
-├── configs/paths.yaml        # ⚙️ Every data path in one place
+├── configs/paths.yaml        # Every data path in one place
 ├── notebooks/
-│   ├── uit/                  # 📓 UIT-ViSFD pipeline 01 → 06
-│   └── tiki/                 # 📓 Tiki EDA, cleaning, sampling
+│   ├── uit/                  # UIT-ViSFD pipeline 01 → 06
+│   └── tiki/                 # Tiki EDA, cleaning, sampling
 ├── docs/
-│   ├── assets/               # 🎨 logo, banner
+│   ├── assets/               # logo, banner
 │   ├── architecture.md
 │   ├── data_dictionary.md
 │   ├── labeling_guideline.md
-│   ├── tasks/                # ✅ one file per task + summary table
-│   └── reports/              # 📝 task reports + template
-├── storage/                  # 🗄️ data (gitignored)
+│   ├── tasks/                # one file per task + summary table
+│   └── reports/              # task reports + template
+├── storage/                  # data (gitignored)
 ├── pyproject.toml
 └── requirements.txt
 ```
 
 </details>
 
-## 👥 Team workflow
+<a id="team-workflow"></a>
+
+## <img src="docs/assets/icons/users.svg" width="28" height="28" alt=""> Team workflow
 
 | | Member | Focus |
 |:---:|---|---|
-| 🛠️ | **Member A** · Huỳnh Hậu | Data collection, data engineering, Tiki processing, model training, API, dashboard, Airflow |
-| 🔬 | **Member B** | UIT-ViSFD processing and analysis, text normalization, train/dev/test sets, baselines |
-| 🤝 | **Both** | Labeling guideline, ~1,500 Tiki labels, evaluation, final report |
+| <img src="docs/assets/icons/wrench.svg" width="20" height="20" alt=""> | **Member A** · Huỳnh Hậu | Data collection, data engineering, Tiki processing, model training, API, dashboard, Airflow |
+| <img src="docs/assets/icons/flask-conical.svg" width="20" height="20" alt=""> | **Member B** | UIT-ViSFD processing and analysis, text normalization, train/dev/test sets, baselines |
+| <img src="docs/assets/icons/handshake.svg" width="20" height="20" alt=""> | **Both** | Labeling guideline, ~1,500 Tiki labels, evaluation, final report |
 
 **To Do → In Progress → Review → Done.** Every task lives in [docs/tasks/](docs/tasks/README.md), is tracked in Jira, and needs a report in [docs/reports/](docs/reports/README.md) before it is closed.
 
-## 🗺️ Roadmap
+<a id="roadmap"></a>
+
+## <img src="docs/assets/icons/map.svg" width="28" height="28" alt=""> Roadmap
 
 | Epic | Scope | Progress |
 |---|---|:---:|
-| **E1** Setup & Docs | Repo structure, `src/clarivo`, configs, docs | 🟡 |
-| **E2** Data collection | Tiki crawler ✅ · Shopee/Lazada · new phone sources | 🟡 |
-| **E3** UIT-ViSFD | Notebooks 01–06 scaffolded, analysis by Member B | 🟡 |
-| **E4** Tiki processing | EDA, cleaning, sampling notebooks; more phone data needed | 🟡 |
-| **E5** Labeling | Guideline, Label Studio, κ ≥ 0.8, ~1,500 labels | ⏳ |
-| **E6** Modeling | PhoBERT, Qwen3.5-2B LoRA, 4B QLoRA, old vs new data, error analysis, MLflow | ⏳ |
-| **E7** API | FastAPI + Docker, inference optimization | ⏳ |
-| **E8** Dashboard | Next.js | ⏳ |
-| **E9** Automation | Airflow DAG | ⏳ |
-| **E10** Report & demo | Final report, demo video | ⏳ |
+| **E1** Setup & Docs | Repo structure, `src/clarivo`, configs, docs | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> |
+| **E2** Data collection | Tiki crawler <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> · Shopee/Lazada · new phone sources | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> |
+| **E3** UIT-ViSFD | Notebooks 01–06 scaffolded, analysis by Member B | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> |
+| **E4** Tiki processing | EDA, cleaning, sampling notebooks; more phone data needed | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> |
+| **E5** Labeling | Guideline, Label Studio, κ ≥ 0.8, ~1,500 labels | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
+| **E6** Modeling | PhoBERT, Qwen3.5-2B LoRA, 4B QLoRA, old vs new data, error analysis, MLflow | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
+| **E7** API | FastAPI + Docker, inference optimization | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
+| **E8** Dashboard | Next.js | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
+| **E9** Automation | Airflow DAG | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
+| **E10** Report & demo | Final report, demo video | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
 
-## 🛡️ Data ethics
+<a id="data-ethics"></a>
 
-- 🎓 **Research and education only**, no commercial use of collected reviews
-- 🕶️ **Anonymized**: reviewer names dropped; phone numbers, emails and URLs masked
-- 🤝 **Respect sources**: polite request rates with random delays, no CAPTCHA bypassing, follow each site's terms
-- 🚫 **No redistribution** of raw data: `storage/` is gitignored
+## <img src="docs/assets/icons/shield-check.svg" width="28" height="28" alt=""> Data ethics
+
+- <img src="docs/assets/icons/graduation-cap.svg" width="18" height="18" alt=""> **Research and education only**, no commercial use of collected reviews
+- <img src="docs/assets/icons/eye-off.svg" width="18" height="18" alt=""> **Anonymized**: reviewer names dropped; phone numbers, emails and URLs masked
+- <img src="docs/assets/icons/heart-handshake.svg" width="18" height="18" alt=""> **Respect sources**: polite request rates with random delays, no CAPTCHA bypassing, follow each site's terms
+- <img src="docs/assets/icons/ban.svg" width="18" height="18" alt=""> **No redistribution** of raw data: `storage/` is gitignored
 
 <details>
-<summary><b>📖 Citing UIT-ViSFD</b></summary>
+<summary><img src="docs/assets/icons/book-open.svg" width="18" height="18" alt=""> <b>Citing UIT-ViSFD</b></summary>
 
 > Luc Phan, L., Huynh Pham, P., Thi-Thanh Nguyen, K., Khai Huynh, S., Thi Nguyen, T., Thanh Nguyen, L., Van Huynh, T., & Van Nguyen, K. (2021). *SA2SL: From Aspect-Based Sentiment Analysis to Social Listening System for Business Intelligence.* KSEM 2021, LNCS 12816, pp. 647–658. Springer.
 
@@ -355,7 +377,9 @@ For commercial use of the dataset, contact its authors (see the [dataset reposit
 
 </details>
 
-## 📄 Team & License
+<a id="team-license"></a>
+
+## <img src="docs/assets/icons/scale.svg" width="28" height="28" alt=""> Team & License
 
 **Huỳnh Hậu** (Member A) · **Member B** (TBD)
 
@@ -363,7 +387,9 @@ License: **TBD**. UIT-ViSFD keeps its own license and citation requirements; Qwe
 
 ---
 
-## 🌏 Tóm tắt tiếng Việt
+<a id="tom-tat-tieng-viet"></a>
+
+## <img src="docs/assets/icons/languages.svg" width="28" height="28" alt=""> Tóm tắt tiếng Việt
 
 **Clarivo** phân tích cảm xúc theo khía cạnh cho review TMĐT tiếng Việt: cho biết khách khen/chê gì ở pin, camera, giá, giao hàng... theo thương hiệu và theo thời gian.
 
