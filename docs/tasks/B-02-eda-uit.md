@@ -2,7 +2,7 @@
 
 | Jira | Owner | Epic | Ưu tiên | Ước lượng | Phụ thuộc |
 |---|---|---|---|---|---|
-| CLV-? (chưa tạo) | Member B | E3 – Xử lý dữ liệu UIT-ViSFD (CLV-? (chưa tạo)) | High | 1 ngày | [B-01](B-01-load-uit.md) |
+| CLV-? (chưa tạo) | Member B (Hồ Văn Dinh) | E3 – Xử lý dữ liệu UIT-ViSFD (CLV-? (chưa tạo)) | High | 1 ngày | [B-01](B-01-load-uit.md) |
 
 **Trạng thái:** To Do · **Labels:** `member-b`, `e3-uit-data` · **Mở khoá cho:** [B-03](B-03-label-parsing.md)
 

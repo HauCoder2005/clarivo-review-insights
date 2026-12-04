@@ -2,7 +2,7 @@
 
 | Jira | Owner | Epic | Ưu tiên | Ước lượng | Phụ thuộc |
 |---|---|---|---|---|---|
-| CLV-? (chưa tạo) | Member B | E6 – Mô hình (CLV-? (chưa tạo)) | Medium | 2 ngày | [A-12](A-12-qwen-2b-lora.md), [J-05](J-05-merge-label-qa.md) |
+| CLV-? (chưa tạo) | Member B (Hồ Văn Dinh) | E6 – Mô hình (CLV-? (chưa tạo)) | Medium | 2 ngày | [A-12](A-12-qwen-2b-lora.md), [J-05](J-05-merge-label-qa.md) |
 
 **Trạng thái:** To Do · **Labels:** `member-b`, `e6-model` · **Mở khoá cho:** [J-06](J-06-final-report.md)
 

@@ -321,7 +321,7 @@ clarivo-review-insights/
 | | Member | Focus |
 |:---:|---|---|
 | <img src="docs/assets/icons/wrench.svg" width="20" height="20" alt=""> | **Member A** · Huỳnh Hậu | Data collection, data engineering, Tiki processing, model training, API, dashboard, Airflow |
-| <img src="docs/assets/icons/flask-conical.svg" width="20" height="20" alt=""> | **Member B** | UIT-ViSFD processing and analysis, text normalization, train/dev/test sets, baselines |
+| <img src="docs/assets/icons/flask-conical.svg" width="20" height="20" alt=""> | **Member B** · Hồ Văn Dinh | UIT-ViSFD processing and analysis, text normalization, train/dev/test sets, baselines |
 | <img src="docs/assets/icons/handshake.svg" width="20" height="20" alt=""> | **Both** | Labeling guideline, ~1,500 Tiki labels, evaluation, final report |
 
 **To Do → In Progress → Review → Done.** Every task lives in [docs/tasks/](docs/tasks/README.md), is tracked in Jira, and needs a report in [docs/reports/](docs/reports/README.md) before it is closed.
@@ -381,7 +381,7 @@ For commercial use of the dataset, contact its authors (see the [dataset reposit
 
 ## <img src="docs/assets/icons/scale.svg" width="28" height="28" alt=""> Team & License
 
-**Huỳnh Hậu** (Member A) · **Member B** (TBD)
+**Huỳnh Hậu** (Member A) · **Hồ Văn Dinh** (Member B)
 
 License: **TBD**. UIT-ViSFD keeps its own license and citation requirements; Qwen3.5 models are Apache 2.0.
 
@@ -395,7 +395,7 @@ License: **TBD**. UIT-ViSFD keeps its own license and citation requirements; Qwe
 
 - **Dữ liệu:** UIT-ViSFD (11.122 bình luận có nhãn) để huấn luyện; 38.274 review Tiki (sau bỏ trùng) để đánh giá trên dữ liệu mới và gắn nhãn thêm.
 - **Mô hình chính:** `Qwen/Qwen3.5-2B` fine-tune LoRA, sinh JSON `[{"aspect", "polarity"}]`; baseline TF-IDF + LR và PhoBERT.
-- **Nhóm:** Member A lo thu thập dữ liệu, huấn luyện, API, dashboard; Member B lo dữ liệu UIT-ViSFD và baseline. Task ở `docs/tasks/`, báo cáo ở `docs/reports/`, theo dõi trên Jira.
+- **Nhóm:** Member A (Huỳnh Hậu) lo thu thập dữ liệu, huấn luyện, API, dashboard; Member B (Hồ Văn Dinh) lo dữ liệu UIT-ViSFD và baseline. Task ở `docs/tasks/`, báo cáo ở `docs/reports/`, theo dõi trên Jira.
 - **Bắt đầu:** tạo venv → `pip install -r requirements.txt` → `pip install -e .` → mở `notebooks/uit/01_load_and_inspect.ipynb`.
 
 <div align="center">

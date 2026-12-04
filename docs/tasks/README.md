@@ -2,7 +2,7 @@
 
 Mỗi task là một file trong thư mục này, tên dạng `<ID>-<slug>.md`. File task là nguồn mô tả chính; Jira (project **CLV**) dùng để theo dõi trạng thái.
 
-- `A-xx`: Member A (Huỳnh Hậu) · `B-xx`: Member B · `J-xx`: làm chung
+- `A-xx`: Member A (Huỳnh Hậu) · `B-xx`: Member B (Hồ Văn Dinh) · `J-xx`: làm chung
 - Trạng thái: **To Do → In Progress → Review → Done**
 
 ## Quy trình nhận và đóng task
