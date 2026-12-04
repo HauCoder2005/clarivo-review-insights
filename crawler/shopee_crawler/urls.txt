@@ -1,0 +1,2 @@
+# Danh sách URL sản phẩm Shopee cần lưu HTML, mỗi dòng một URL.
+# Dòng trống và dòng bắt đầu bằng # sẽ bị bỏ qua.
