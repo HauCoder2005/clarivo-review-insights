@@ -17,3 +17,11 @@ mlruns/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Cấu hình / skill của AI agent (không đẩy lên repo)
+.claude/
+.agents/
+.cursor/
+.codex/
+.windsurf/
+.aider*
