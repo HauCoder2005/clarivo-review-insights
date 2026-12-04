@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Clarivo – Turn thousands of reviews into crystal-clear insights">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E1B4B"/>
+      <stop offset="0.55" stop-color="#312E81"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+  <!-- faint review cards in the background -->
+  <g opacity="0.10" fill="#FFFFFF">
+    <rect x="950" y="40" width="210" height="56" rx="12"/>
+    <rect x="980" y="118" width="190" height="56" rx="12"/>
+    <rect x="960" y="196" width="210" height="56" rx="12"/>
+  </g>
+  <g transform="translate(950 40)">
+    <rect x="18" y="16" width="120" height="9" rx="4.5" fill="#10B981" opacity="0.8"/>
+    <rect x="18" y="31" width="70" height="9" rx="4.5" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+  <g transform="translate(980 118)">
+    <rect x="18" y="16" width="90" height="9" rx="4.5" fill="#F59E0B" opacity="0.8"/>
+    <rect x="18" y="31" width="130" height="9" rx="4.5" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+  <g transform="translate(960 196)">
+    <rect x="18" y="16" width="60" height="9" rx="4.5" fill="#EF4444" opacity="0.8"/>
+    <rect x="18" y="31" width="120" height="9" rx="4.5" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+  <!-- logo mark -->
+  <g transform="translate(80 86)">
+    <rect width="128" height="128" rx="30" fill="url(#icon)"/>
+    <path d="M30 34h68a8 8 0 0 1 8 8v38a8 8 0 0 1-8 8H58l-16 13v-13H30a8 8 0 0 1-8-8V42a8 8 0 0 1 8-8z" fill="#FFFFFF"/>
+    <rect x="34" y="46" width="52" height="8" rx="4" fill="#10B981"/>
+    <rect x="34" y="58" width="36" height="8" rx="4" fill="#F59E0B"/>
+    <rect x="34" y="70" width="22" height="8" rx="4" fill="#EF4444"/>
+    <path d="M94 50l2.6 6.4L103 59l-6.4 2.6L94 68l-2.6-6.4L85 59l6.4-2.6z" fill="#4F46E5"/>
+  </g>
+  <!-- wordmark -->
+  <text x="240" y="152" font-family="Segoe UI, Inter, Helvetica Neue, Arial, sans-serif" font-size="76" font-weight="700" fill="#FFFFFF" letter-spacing="-1">Clarivo</text>
+  <text x="243" y="196" font-family="Segoe UI, Inter, Helvetica Neue, Arial, sans-serif" font-size="26" fill="#C7D2FE">Turn thousands of reviews into crystal-clear insights.</text>
+  <text x="243" y="232" font-family="Segoe UI, Inter, Helvetica Neue, Arial, sans-serif" font-size="18" fill="#67E8F9" letter-spacing="2">ASPECT-BASED SENTIMENT ANALYSIS · VIETNAMESE E-COMMERCE</text>
+</svg>
