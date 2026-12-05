@@ -8,7 +8,6 @@ version = "0.1.0"
 description = "Aspect-based sentiment analysis for Vietnamese e-commerce reviews"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
 authors = [{ name = "Clarivo team" }]
 dependencies = [
     "pandas",
@@ -20,4 +19,4 @@ dependencies = [
 notebooks = ["datasets", "matplotlib", "seaborn", "scikit-learn", "jupyter", "ipykernel", "underthesea"]
 
 [tool.setuptools.packages.find]
-where = ["src", "data-engineering/crawlers"]
+where = ["shared", "data-engineering/crawlers"]
