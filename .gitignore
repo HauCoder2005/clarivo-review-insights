@@ -1,10 +1,9 @@
 .venv/
 .browser-profile/
-storage/*
-!storage/.gitkeep
+/data/*
+!/data/.gitkeep
 __pycache__/
 *.pyc
-storage/uit/
 *.ipynb_checkpoints
 models/
 outputs/

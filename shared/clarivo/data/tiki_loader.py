@@ -1,4 +1,4 @@
-"""Đọc dữ liệu Tiki do crawler sinh ra (storage/tiki/*.jsonl) và làm sạch về UnifiedReview.
+"""Đọc dữ liệu Tiki do crawler sinh ra (data/tiki/*.jsonl) và làm sạch về UnifiedReview.
 
 Lưu ý: file gốc có thể chứa dòng trùng (khi nhiều tiến trình crawler cùng ghi);
 các hàm load_* mặc định bỏ trùng theo id, không sửa file gốc.

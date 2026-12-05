@@ -1,9 +1,9 @@
 """Chuyển file JSONL (mỗi dòng một JSON) sang CSV.
 
 Ví dụ:
-    python scripts/jsonl_to_csv.py storage/tiki/reviews.jsonl
-    python scripts/jsonl_to_csv.py storage/tiki/*.jsonl --out-dir storage/processed/csv
-    python scripts/jsonl_to_csv.py storage/tiki/reviews.jsonl --drop created_by.name created_by.avatar_url
+    python scripts/jsonl_to_csv.py data/tiki/reviews.jsonl
+    python scripts/jsonl_to_csv.py data/tiki/*.jsonl --out-dir data/processed/csv
+    python scripts/jsonl_to_csv.py data/tiki/reviews.jsonl --drop created_by.name created_by.avatar_url
 
 - Object lồng nhau được làm phẳng: {"created_by": {"id": 1}} -> cột "created_by.id".
 - List được giữ nguyên dạng chuỗi JSON trong một ô.

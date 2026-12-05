@@ -2,15 +2,15 @@
 
 Ví dụ (chạy từ thư mục gốc repo):
     # Một file
-    python scripts/parquet_to_csv.py storage/uit/raw/train.parquet
+    python scripts/parquet_to_csv.py data/uit/raw/train.parquet
 
     # Cả thư mục (quét cả thư mục con), xuất ra chỗ khác, giữ nguyên cấu trúc
-    python scripts/parquet_to_csv.py storage/uit --out-dir storage/processed/csv/uit
+    python scripts/parquet_to_csv.py data/uit --out-dir data/processed/csv/uit
 
 Quy tắc:
 - Không có --out-dir: file .csv nằm cạnh file .parquet.
 - Có --out-dir và đầu vào là thư mục: giữ cấu trúc con, ví dụ
-  storage/uit/raw/train.parquet -> <out-dir>/raw/train.csv
+  data/uit/raw/train.parquet -> <out-dir>/raw/train.csv
 - Cột dạng list/array/dict được ghi thành chuỗi JSON trong một ô.
 - Ghi UTF-8 có BOM để Excel đọc đúng tiếng Việt.
 

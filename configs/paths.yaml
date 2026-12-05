@@ -1,19 +1,19 @@
 # Mọi đường dẫn dữ liệu của dự án. Đường dẫn tương đối tính từ thư mục gốc repo.
 # Code và notebook đọc qua clarivo.config.get_path("<nhóm>.<khóa>"), không viết đường dẫn cứng.
 
-storage: storage
+data: data
 
 tiki:
-  raw_dir: storage/tiki                       # do crawler sinh ra, KHÔNG sửa tay
-  reviews: storage/tiki/reviews.jsonl
-  products: storage/tiki/products.jsonl
+  raw_dir: data/tiki                       # do crawler sinh ra, KHÔNG sửa tay
+  reviews: data/tiki/reviews.jsonl
+  products: data/tiki/products.jsonl
   categories: data-engineering/crawlers/clarivo_crawler/tiki_crawler/categories.json
-  processed: storage/processed/tiki_reviews.parquet
-  labeling_dir: storage/labeling              # file xuất cho Label Studio
+  processed: data/processed/tiki_reviews.parquet
+  labeling_dir: data/labeling              # file xuất cho Label Studio
 
 uit:
-  raw_dir: storage/uit/raw                    # train/dev/test.parquet tải về
-  processed_dir: storage/uit/processed        # nhãn long/wide, tập huấn luyện
+  raw_dir: data/uit/raw                    # train/dev/test.parquet tải về
+  processed_dir: data/uit/processed        # nhãn long/wide, tập huấn luyện
 
 reports:
   member_a: docs/reports/member-a

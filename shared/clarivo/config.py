@@ -39,7 +39,7 @@ def load_paths() -> dict:
 
 
 def get_path(key: str, mkdir: bool = False) -> Path:
-    """get_path("uit.raw_dir") -> <root>/storage/uit/raw.
+    """get_path("uit.raw_dir") -> <root>/data/uit/raw.
 
     mkdir=True tạo thư mục (nếu key là file thì tạo thư mục cha).
     """
