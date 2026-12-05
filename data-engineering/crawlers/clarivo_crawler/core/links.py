@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 from urllib.parse import parse_qs, urlparse
 
-from crawler.core.enums import Platform
+from clarivo_crawler.core.enums import Platform
 
 _HOSTS = {
     "tiki.vn": Platform.TIKI,

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from crawler.core.enums import Platform
-from crawler.core.models import Product, Review
-from crawler.core.utils import clean_text, ts_to_iso
+from clarivo_crawler.core.enums import Platform
+from clarivo_crawler.core.models import Product, Review
+from clarivo_crawler.core.utils import clean_text, ts_to_iso
 
 TIKI = Platform.TIKI.value
 

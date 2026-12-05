@@ -5,7 +5,7 @@ import json
 from abc import ABC, abstractmethod
 from pathlib import Path
 
-from crawler.core.enums import OutputFormat
+from clarivo_crawler.core.enums import OutputFormat
 
 
 class BaseWriter(ABC):
@@ -65,7 +65,7 @@ class CsvWriter(BaseWriter):
 
 
 def open_writer(base_path: Path, fmt: OutputFormat) -> BaseWriter:
-    """base_path không có đuôi, ví dụ storage/tiki/reviews -> reviews.jsonl / reviews.csv."""
+    """base_path không có đuôi, ví dụ data/tiki/reviews -> reviews.jsonl / reviews.csv."""
     fmt = OutputFormat(fmt)
     path = Path(base_path).with_suffix("." + fmt.value)
     if fmt is OutputFormat.CSV:

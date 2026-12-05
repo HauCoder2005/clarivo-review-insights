@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
-from crawler.core.utils import now_iso
+from clarivo_crawler.core.utils import now_iso
 
 
 @dataclass

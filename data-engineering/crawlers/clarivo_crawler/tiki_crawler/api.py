@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from crawler.core.http_client import HttpClient
+from clarivo_crawler.core.http_client import HttpClient
 
 BASE_URL = "https://tiki.vn/api"
 

@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from crawler.common.site_profile import SiteProfile
-from crawler.core.enums import Platform
+from clarivo_crawler.common.site_profile import SiteProfile
+from clarivo_crawler.core.enums import Platform
 
 SHOPEE_PROFILE = SiteProfile(
     platform=Platform.SHOPEE,

@@ -20,4 +20,4 @@ dependencies = [
 notebooks = ["datasets", "matplotlib", "seaborn", "scikit-learn", "jupyter", "ipykernel", "underthesea"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "data-engineering/crawlers"]

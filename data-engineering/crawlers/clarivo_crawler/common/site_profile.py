@@ -3,8 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from crawler.core.enums import Platform
-from crawler.core.utils import read_lines, unique
+from clarivo_crawler.core.enums import Platform
+from clarivo_crawler.core.utils import read_lines, unique
 
 
 @dataclass(frozen=True)

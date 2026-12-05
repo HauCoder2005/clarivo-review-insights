@@ -7,15 +7,15 @@ from pathlib import Path
 
 import requests
 
-from crawler.core.base_crawler import BaseCrawler
-from crawler.core.enums import Platform
-from crawler.core.http_client import HttpClient
-from crawler.core.links import parse_link
-from crawler.core.models import Product
-from crawler.core.settings import Settings
-from crawler.core.writers import open_writer
-from crawler.tiki_crawler.api import TikiApi
-from crawler.tiki_crawler.mapper import map_listing_item, map_product_detail, map_review
+from clarivo_crawler.core.base_crawler import BaseCrawler
+from clarivo_crawler.core.enums import Platform
+from clarivo_crawler.core.http_client import HttpClient
+from clarivo_crawler.core.links import parse_link
+from clarivo_crawler.core.models import Product
+from clarivo_crawler.core.settings import Settings
+from clarivo_crawler.core.writers import open_writer
+from clarivo_crawler.tiki_crawler.api import TikiApi
+from clarivo_crawler.tiki_crawler.mapper import map_listing_item, map_product_detail, map_review
 
 CATEGORIES_FILE = Path(__file__).with_name("categories.json")
 

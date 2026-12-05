@@ -3,10 +3,10 @@ from __future__ import annotations
 import logging
 from abc import ABC, abstractmethod
 
-from crawler.core.enums import Platform
-from crawler.core.settings import Settings
-from crawler.core.state_store import StateStore
-from crawler.core.utils import polite_sleep
+from clarivo_crawler.core.enums import Platform
+from clarivo_crawler.core.settings import Settings
+from clarivo_crawler.core.state_store import StateStore
+from clarivo_crawler.core.utils import polite_sleep
 
 
 class BaseCrawler(ABC):
@@ -18,7 +18,7 @@ class BaseCrawler(ABC):
         self.state = StateStore(self.out_dir / "state.json")
         if fresh:
             self.state.reset()
-        self.log = logging.getLogger(f"crawler.{self.platform.value}")
+        self.log = logging.getLogger(f"clarivo_crawler.{self.platform.value}")
 
     def sleep(self) -> None:
         polite_sleep(self.settings.delay_min, self.settings.delay_max)

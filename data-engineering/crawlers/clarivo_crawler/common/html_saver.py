@@ -2,17 +2,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from crawler.common.site_profile import SiteProfile
-from crawler.core.base_crawler import BaseCrawler
-from crawler.core.enums import OutputFormat
-from crawler.core.links import parse_link
-from crawler.core.settings import Settings
-from crawler.core.utils import now_iso, short_hash, slugify, unique
-from crawler.core.writers import open_writer
+from clarivo_crawler.common.site_profile import SiteProfile
+from clarivo_crawler.core.base_crawler import BaseCrawler
+from clarivo_crawler.core.enums import OutputFormat
+from clarivo_crawler.core.links import parse_link
+from clarivo_crawler.core.settings import Settings
+from clarivo_crawler.core.utils import now_iso, short_hash, slugify, unique
+from clarivo_crawler.core.writers import open_writer
 
 
 class HtmlSaver(BaseCrawler):
-    """Mở từng URL bằng Chromium (profile riêng, giữ đăng nhập) và lưu HTML ra storage/<sàn>/html/."""
+    """Mở từng URL bằng Chromium (profile riêng, giữ đăng nhập) và lưu HTML ra data/<sàn>/html/."""
 
     def __init__(
         self,
@@ -88,7 +88,7 @@ class HtmlSaver(BaseCrawler):
                         {
                             "platform": self.platform.value,
                             "url": url,
-                            "file": path.relative_to(self.settings.storage_dir).as_posix(),
+                            "file": path.relative_to(self.settings.data_dir).as_posix(),
                             "title": title,
                             "blocked": blocked,
                             "saved_at": now_iso(),

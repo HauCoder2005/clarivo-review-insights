@@ -4,7 +4,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from crawler.core.settings import Settings
+from clarivo_crawler.core.settings import Settings
 
 
 class HttpClient:

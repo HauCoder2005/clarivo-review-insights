@@ -4,13 +4,13 @@ import argparse
 import logging
 from pathlib import Path
 
-from crawler.core.enums import OutputFormat, Platform
-from crawler.core.settings import Settings
-from crawler.core.utils import read_lines, unique
-from crawler.factory import PROFILES, create_crawler
-from crawler.tiki_crawler.crawler import CATEGORIES_FILE, load_category_ids
+from clarivo_crawler.core.enums import OutputFormat, Platform
+from clarivo_crawler.core.settings import Settings
+from clarivo_crawler.core.utils import read_lines, unique
+from clarivo_crawler.factory import PROFILES, create_crawler
+from clarivo_crawler.tiki_crawler.crawler import CATEGORIES_FILE, load_category_ids
 
-log = logging.getLogger("crawler")
+log = logging.getLogger("clarivo_crawler")
 
 
 def _add_common(p: argparse.ArgumentParser) -> None:
@@ -22,9 +22,9 @@ def _add_common(p: argparse.ArgumentParser) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="python -m crawler", description="Crawler review sản phẩm Tiki / Shopee / Lazada")
+    parser = argparse.ArgumentParser(prog="python -m clarivo_crawler", description="Crawler review sản phẩm Tiki / Shopee / Lazada")
     parser.add_argument("-v", "--verbose", action="store_true", help="In log chi tiết")
-    parser.add_argument("--storage", type=Path, help="Thư mục lưu kết quả (mặc định: storage/)")
+    parser.add_argument("--data-dir", "--storage", dest="data_dir", type=Path, help="Thư mục lưu kết quả (mặc định: data/ ở gốc repo)")
     sub = parser.add_subparsers(dest="command", required=True)
 
     tiki = sub.add_parser("tiki", help="Lấy sản phẩm + review từ API Tiki")
@@ -61,8 +61,8 @@ def main(argv: list[str] | None = None) -> int:
     logging.getLogger("urllib3").setLevel(logging.WARNING)
 
     settings = Settings()
-    if args.storage:
-        settings.storage_dir = args.storage
+    if args.data_dir:
+        settings.data_dir = args.data_dir
     if getattr(args, "delay", None):
         settings.delay_min, settings.delay_max = args.delay
 
