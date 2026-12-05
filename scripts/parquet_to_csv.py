@@ -101,7 +101,7 @@ def main() -> int:
     for src, dst in pairs:
         try:
             parquet_to_csv(src, dst)
-        except Exception as exc:  # một file lỗi không làm dừng cả lô
+        except Exception as exc:  # noqa: BLE001 - cố ý: một file lỗi không làm dừng cả lô
             print(f"[FAIL] {src}: {exc}", file=sys.stderr)
             failed += 1
     return 1 if failed else 0

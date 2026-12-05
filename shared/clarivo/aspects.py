@@ -22,7 +22,7 @@ class Aspect(str, Enum):
     SER_ACC = "SER&ACC"
 
     @classmethod
-    def parse(cls, value: str) -> "Aspect":
+    def parse(cls, value: str) -> Aspect:
         value = value.strip().upper()
         for member in cls:
             if member.value == value:
@@ -36,7 +36,7 @@ class Polarity(str, Enum):
     NEGATIVE = "negative"
 
     @classmethod
-    def parse(cls, value: str) -> "Polarity":
+    def parse(cls, value: str) -> Polarity:
         return cls(value.strip().lower())
 
 

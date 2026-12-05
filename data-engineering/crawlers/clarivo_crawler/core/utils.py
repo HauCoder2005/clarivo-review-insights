@@ -20,7 +20,7 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def ts_to_iso(ts: int | float | str | None) -> str | None:
+def ts_to_iso(ts: float | str | None) -> str | None:
     if ts in (None, "", 0):
         return None
     try:

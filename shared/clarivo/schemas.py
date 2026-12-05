@@ -16,7 +16,7 @@ class AspectLabel:
         return {"aspect": self.aspect.value, "polarity": self.polarity.value}
 
     @classmethod
-    def from_dict(cls, d: dict) -> "AspectLabel":
+    def from_dict(cls, d: dict) -> AspectLabel:
         return cls(Aspect.parse(d["aspect"]), Polarity.parse(d["polarity"]))
 
 
