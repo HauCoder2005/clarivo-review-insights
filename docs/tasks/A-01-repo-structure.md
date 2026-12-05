@@ -1,4 +1,4 @@
-# A-01 – Chuẩn hoá cấu trúc repo, src/clarivo, configs, pyproject
+# A-01 – Chuẩn hoá cấu trúc repo, shared/clarivo, configs, pyproject
 
 | Jira | Owner | Epic | Ưu tiên | Ước lượng | Phụ thuộc |
 |---|---|---|---|---|---|
@@ -7,7 +7,7 @@
 **Trạng thái:** Review · **Labels:** `member-a`, `e1-setup-docs` · **Mở khoá cho:** [A-02](A-02-core-docs.md), [A-03](A-03-env-guide-member-b.md)
 
 ## Bối cảnh
-Repo ban đầu chỉ có crawler. Cần package dùng chung `src/clarivo` để notebook không chứa logic, và `configs/paths.yaml` để không ai viết đường dẫn cứng.
+Repo ban đầu chỉ có crawler. Cần package dùng chung `shared/clarivo` để notebook không chứa logic, và `configs/paths.yaml` để không ai viết đường dẫn cứng.
 
 ## Việc cần làm (checklist)
 - [ ] Tạo `pyproject.toml` để `pip install -e .`
@@ -18,7 +18,7 @@ Repo ban đầu chỉ có crawler. Cần package dùng chung `src/clarivo` để
 
 ## Input / Output (đường dẫn cụ thể)
 - **Input:** Repo hiện tại
-- **Output:** `pyproject.toml`, `configs/paths.yaml`, `src/clarivo/`
+- **Output:** `pyproject.toml`, `configs/paths.yaml`, `shared/clarivo/`
 
 ## Definition of Done
 - [ ] `pip install -e .` chạy được

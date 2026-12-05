@@ -1,6 +1,6 @@
 # Data dictionary
 
-Số liệu khảo sát ngày 2026-12-04 trên máy của Member A. Chạy lại `notebooks/tiki/01_tiki_eda.ipynb` và `notebooks/uit/01_load_and_inspect.ipynb` để cập nhật.
+Số liệu khảo sát ngày 2026-12-04 trên máy của Member A. Chạy lại `data-science/notebooks/tiki/01_tiki_eda.ipynb` và `data-science/notebooks/uit/01_load_and_inspect.ipynb` để cập nhật.
 
 ## 1. Tiki (dữ liệu thô do crawler sinh ra)
 
@@ -8,8 +8,8 @@ Số liệu khảo sát ngày 2026-12-04 trên máy của Member A. Chạy lại
 
 | | Dòng trong file | Sau bỏ trùng theo id |
 |---|---|---|
-| `storage/tiki/reviews.jsonl` | 67.415 | **38.274** review |
-| `storage/tiki/products.jsonl` | 1.145 | **783** sản phẩm (372 sản phẩm có review) |
+| `data/tiki/reviews.jsonl` | 67.415 | **38.274** review |
+| `data/tiki/products.jsonl` | 1.145 | **783** sản phẩm (372 sản phẩm có review) |
 
 **Dòng trùng:** 362 sản phẩm được ghi 2 lần, cách nhau 1–2 giây, do hai tiến trình crawler cùng ghi vào một thư mục. `clarivo.data.tiki_loader` bỏ trùng khi đọc, không sửa file gốc.
 
@@ -31,7 +31,7 @@ Danh mục 1789 chủ yếu là điện thoại bàn (Panasonic), máy đọc s�
 - Độ dài (review có nội dung): trung vị 10 từ, p90 35 từ, lớn nhất 663 từ; 3.106 review < 3 từ; 14 review > 250 từ
 - 149 thương hiệu; nhiều sản phẩm nhất: TP-Link, Samsung, Xiaomi
 
-**Sau làm sạch** (`notebooks/tiki/02_tiki_cleaning.ipynb`): 38.274 → bỏ rỗng 17.584 → bỏ < 3 từ 14.478 → bỏ > 250 từ 14.464 → bỏ trùng nội dung **13.762**. Trong đó danh mục 1789 còn **154** review.
+**Sau làm sạch** (`data-science/notebooks/tiki/02_tiki_cleaning.ipynb`): 38.274 → bỏ rỗng 17.584 → bỏ < 3 từ 14.478 → bỏ > 250 từ 14.464 → bỏ trùng nội dung **13.762**. Trong đó danh mục 1789 còn **154** review.
 
 ### Schema `reviews.jsonl`
 
@@ -63,7 +63,7 @@ Danh mục 1789 chủ yếu là điện thoại bàn (Panasonic), máy đọc s�
 | `review_count` | int | Số review Tiki báo |
 | `brand` | str | Thương hiệu |
 | `seller` | null | Hiện luôn rỗng khi cào theo danh mục |
-| `category_id` | str | Danh mục đã cào (xem `crawler/tiki_crawler/categories.json`) |
+| `category_id` | str | Danh mục đã cào (xem `data-engineering/crawlers/clarivo_crawler/tiki_crawler/categories.json`) |
 | `spid` | str | Id sản phẩm của người bán |
 | `crawled_at` | str | Thời điểm cào |
 
@@ -109,7 +109,7 @@ Không có bình luận trùng, không rò rỉ giữa các split.
 
 `OTHERS` (không có cực) xuất hiện 2.458 lần. Câu không có khía cạnh nào trong 10 cái: train 115, dev 18, test 37. Trung bình ~3 khía cạnh/câu.
 
-### File đã xử lý (`storage/uit/processed/`)
+### File đã xử lý (`data/uit/processed/`)
 
 | File | Nội dung |
 |---|---|

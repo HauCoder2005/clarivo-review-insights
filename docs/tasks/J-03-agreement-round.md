@@ -11,7 +11,7 @@ UIT-ViSFD đạt độ đồng thuận ≥ 0,8. Cần đạt mức tương tự 
 
 ## Việc cần làm (checklist)
 - [ ] Cả hai gắn độc lập 200 câu `assignee = both`
-- [ ] Tính Cohen's Kappa theo từng khía cạnh (viết hàm trong `src/clarivo/`)
+- [ ] Tính Cohen's Kappa theo từng khía cạnh (viết hàm trong `shared/clarivo/`)
 - [ ] Họp thống nhất các câu lệch, cập nhật guideline
 - [ ] Lặp lại nếu Kappa < 0,8
 

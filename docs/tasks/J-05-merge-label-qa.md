@@ -17,7 +17,7 @@ Tập nhãn Tiki là tập test 'dữ liệu mới' cho thí nghiệm A-14.
 
 ## Input / Output (đường dẫn cụ thể)
 - **Input:** Export Label Studio
-- **Output:** `storage/tiki_labeled/` (thêm vào paths.yaml)
+- **Output:** `data/tiki_labeled/` (thêm vào paths.yaml)
 
 ## Definition of Done
 - [ ] Data card tập Tiki

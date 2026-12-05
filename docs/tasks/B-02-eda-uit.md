@@ -6,18 +6,18 @@
 
 **Trạng thái:** To Do · **Labels:** `member-b`, `e3-uit-data` · **Mở khoá cho:** [B-03](B-03-label-parsing.md)
 
-**Notebook:** `notebooks/uit/02_eda.ipynb`
+**Notebook:** `data-science/notebooks/uit/02_eda.ipynb`
 
 ## Bối cảnh
 Hiểu phân bố nhãn trước khi xây tập huấn luyện và chọn cách đánh giá.
 
 ## Việc cần làm (checklist)
-- [ ] Chạy `notebooks/uit/02_eda.ipynb`
+- [ ] Chạy `data-science/notebooks/uit/02_eda.ipynb`
 - [ ] Viết nhận xét cho từng TODO
 - [ ] Chèn hình từ `docs/reports/member-b/figures/` vào báo cáo
 
 ## Input / Output (đường dẫn cụ thể)
-- **Input:** `storage/uit/raw/*.parquet`
+- **Input:** `data/uit/raw/*.parquet`
 - **Output:** Hình trong `docs/reports/member-b/figures/`
 
 ## Definition of Done

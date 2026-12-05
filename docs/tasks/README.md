@@ -7,7 +7,7 @@ Mỗi task là một file trong thư mục này, tên dạng `<ID>-<slug>.md`. F
 
 ## Quy trình nhận và đóng task
 1. **Nhận:** chọn task có trạng thái To Do và các task phụ thuộc đã Done. Trên Jira: tự giao cho mình, chuyển sang In Progress. Sửa dòng **Trạng thái** trong file task.
-2. **Làm:** theo checklist trong file task. Code dùng chung đặt trong `src/clarivo/`, không nhồi logic vào notebook.
+2. **Làm:** theo checklist trong file task. Code dùng chung đặt trong `shared/clarivo/`, không nhồi logic vào notebook.
 3. **Báo cáo:** viết báo cáo theo `docs/reports/_template.md`, lưu đúng đường dẫn ghi ở cuối file task.
 4. **Review:** chuyển Jira sang Review, nhờ người còn lại xem báo cáo + kết quả.
 5. **Đóng:** tick hết Definition of Done, chuyển Jira sang Done, cập nhật bảng dưới.
@@ -33,7 +33,7 @@ Không chuyển Done khi chưa có báo cáo.
 
 | ID | Tên | Owner | Epic | Jira key | Trạng thái | File báo cáo |
 |---|---|---|---|---|---|---|
-| [A-01](A-01-repo-structure.md) | Chuẩn hoá cấu trúc repo, src/clarivo, configs, pyproject | Member A | E1 | CLV-? (chưa tạo) | Review | `docs/reports/member-a/A-01-repo-structure.md` |
+| [A-01](A-01-repo-structure.md) | Chuẩn hoá cấu trúc repo, shared/clarivo, configs, pyproject | Member A | E1 | CLV-? (chưa tạo) | Review | `docs/reports/member-a/A-01-repo-structure.md` |
 | [A-02](A-02-core-docs.md) | Viết README, architecture.md, data_dictionary.md | Member A | E1 | CLV-? (chưa tạo) | Review | `docs/reports/member-a/A-02-core-docs.md` |
 | [A-03](A-03-env-guide-member-b.md) | Hướng dẫn môi trường cho Member B (venv, pip install -e ., Jupyter) | Member A | E1 | CLV-? (chưa tạo) | To Do | `docs/reports/member-a/A-03-env-guide-member-b.md` |
 | [A-04](A-04-tiki-crawler.md) | Crawler Tiki API (đã xong – ghi nhận kết quả) | Member A | E2 | CLV-? (chưa tạo) | Done | `docs/reports/member-a/A-04-tiki-crawler.md` |

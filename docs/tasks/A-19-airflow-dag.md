@@ -15,7 +15,7 @@ Tự động cập nhật dữ liệu mới định kỳ. Lưu ý: chỉ một t
 - [ ] Cảnh báo khi task lỗi
 
 ## Input / Output (đường dẫn cụ thể)
-- **Input:** `crawler/`, `clarivo.data`, API
+- **Input:** `data-engineering/crawlers/clarivo_crawler/`, `clarivo.data`, API
 - **Output:** `airflow/dags/`
 
 ## Definition of Done
