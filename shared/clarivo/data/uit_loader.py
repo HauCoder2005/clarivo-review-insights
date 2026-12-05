@@ -92,7 +92,7 @@ def load_raw(raw_dir: Path) -> dict[str, pd.DataFrame]:
     missing = [s for s in SPLITS if not (raw_dir / f"{s}.parquet").exists()]
     if missing:
         raise FileNotFoundError(
-            f"Thiếu {missing} trong {raw_dir}. Hãy chạy notebooks/uit/01_load_and_inspect.ipynb trước."
+            f"Thiếu {missing} trong {raw_dir}. Hãy chạy data-science/notebooks/uit/01_load_and_inspect.ipynb trước."
         )
     return {s: pd.read_parquet(raw_dir / f"{s}.parquet") for s in SPLITS}
 

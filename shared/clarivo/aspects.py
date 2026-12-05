@@ -1,6 +1,6 @@
 """Khía cạnh và cực cảm xúc theo bộ nhãn UIT-ViSFD.
 
-Danh sách lấy từ nhãn thật của dữ liệu (xem notebooks/uit/03_label_parsing.ipynb):
+Danh sách lấy từ nhãn thật của dữ liệu (xem data-science/notebooks/uit/03_label_parsing.ipynb):
 10 khía cạnh có cực cảm xúc + thẻ OTHERS (không có cực, nghĩa là câu không nói về khía cạnh nào trong 10 cái).
 """
 
