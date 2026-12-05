@@ -20,3 +20,11 @@ notebooks = ["datasets", "matplotlib", "seaborn", "scikit-learn", "jupyter", "ip
 
 [tool.setuptools.packages.find]
 where = ["shared", "data-engineering/crawlers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["shared", "data-engineering/crawlers"]
+extend-exclude = ["data", "data-science/notebooks"]
