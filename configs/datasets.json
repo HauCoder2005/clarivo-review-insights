@@ -1,0 +1,40 @@
+{
+  "tiki-csv": {
+    "archive": "tiki-csv.zip",
+    "sha256": "8e657372b4fccfd1a47ee834b8abb655211c90f8c1ced44437329d44894f526d",
+    "bytes": 3074232,
+    "gdrive_id": "",
+    "packed_at": "2026-12-05T09:06:49+00:00",
+    "files": [
+      {
+        "path": "data/processed/csv/reviews.csv",
+        "sha256": "56b0e2533c7bc3100caca1dc7905cb0f2a5edb340515c3e270cf74087328bfb2",
+        "bytes": 12140107
+      },
+      {
+        "path": "data/processed/csv/products.csv",
+        "sha256": "af6cf9a4d64e6e3dd2031c85f8cdf759599ef79ad571175f5da44c192936d513",
+        "bytes": 352105
+      }
+    ]
+  },
+  "tiki-raw": {
+    "archive": "tiki-raw.zip",
+    "sha256": "73729d9b6c2f2ea7d2c0649d7bb8b96a6894371f030eb5f2fe57f288d4c5c675",
+    "bytes": 3478088,
+    "gdrive_id": "",
+    "packed_at": "2026-12-06T13:47:05+00:00",
+    "files": [
+      {
+        "path": "data/tiki/reviews.jsonl",
+        "sha256": "2cab6a80f0ed43db0e0cd33c3bc0fd40cf40fe7acbb61dd6dfa3e595e225ffa0",
+        "bytes": 23852338
+      },
+      {
+        "path": "data/tiki/products.jsonl",
+        "sha256": "b0f209fec1a707276ae75288284af66980275500dba80285797931d8ed8e2e95",
+        "bytes": 571398
+      }
+    ]
+  }
+}
