@@ -15,7 +15,7 @@ PhoBERT là mốc so sánh mạnh hơn TF-IDF cho tiếng Việt.
 - [ ] Đánh giá cùng cách với B-06
 
 ## Input / Output (đường dẫn cụ thể)
-- **Input:** `storage/uit/processed/cls_*.parquet`
+- **Input:** `data/uit/processed/cls_*.parquet`
 - **Output:** Model + metrics trong MLflow
 
 ## Definition of Done

@@ -2,7 +2,7 @@
 
 | Người thực hiện | Ngày | Jira | Notebook/Code liên quan |
 |---|---|---|---|
-| | YYYY-MM-DD | CLV-xx | `notebooks/...`, `src/clarivo/...` |
+| | YYYY-MM-DD | CLV-xx | `data-science/notebooks/...`, `shared/clarivo/...` |
 
 ## 1. Mục tiêu
 

@@ -129,9 +129,9 @@ Aggregated over thousands of reviews, the shop owner sees at a glance: **battery
 flowchart TB
   subgraph DATA["① Data pipeline"]
     direction LR
-    T["Tiki API"] --> C["Crawler<br/>python -m crawler"]
+    T["Tiki API"] --> C["Crawler<br/>python -m clarivo_crawler"]
     SL["Shopee / Lazada HTML"] --> C
-    C --> R[("storage/raw")]
+    C --> R[("data/ (raw)")]
     U["UIT-ViSFD<br/>Hugging Face"] --> R
     R --> P["Processing &<br/>Normalization"] --> L["Label Studio"]
   end
@@ -156,9 +156,9 @@ flowchart TB
 
 | Step | What happens | Input → Output | Status |
 |---|---|---|:---:|
-| **Crawl** | `crawler/` calls Tiki's public JSON API; saves Shopee/Lazada pages with Playwright | category ids / URLs → `storage/tiki/*.jsonl`, `storage/<site>/html/` | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> Tiki · <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> Shopee/Lazada |
-| **Load labeled data** | `clarivo.data.uit_loader` downloads UIT-ViSFD | Hugging Face → `storage/uit/raw/*.parquet` | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> |
-| **Process** | Dedupe, filter empty/short/long reviews, mask PII, NFC, teencode, map to `UnifiedReview` | raw → `storage/processed/`, `storage/uit/processed/` | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> |
+| **Crawl** | `data-engineering/crawlers/clarivo_crawler/` calls Tiki's public JSON API; saves Shopee/Lazada pages with Playwright | category ids / URLs → `data/tiki/*.jsonl`, `data/<site>/html/` | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> Tiki · <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> Shopee/Lazada |
+| **Load labeled data** | `clarivo.data.uit_loader` downloads UIT-ViSFD | Hugging Face → `data/uit/raw/*.parquet` | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> |
+| **Process** | Dedupe, filter empty/short/long reviews, mask PII, NFC, teencode, map to `UnifiedReview` | raw → `data/processed/`, `data/uit/processed/` | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> |
 | **Label** | ~1,500 new reviews in Label Studio, 200 shared items for Cohen's κ | sampled reviews → labeled set | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
 | **Train** | Qwen3.5 + LoRA generates the JSON; TF-IDF and PhoBERT baselines | `qwen_*.jsonl`, `cls_*.parquet` → adapters, metrics | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> baseline only |
 | **Register** | Track runs and models | runs → registered model | <img src="docs/assets/icons/status-planned.svg" width="18" height="18" alt=""> |
@@ -195,7 +195,7 @@ Labels follow **UIT-ViSFD** (verified against the dataset). Each aspect gets one
 }
 ```
 
-Labeling rules: [docs/labeling_guideline.md](docs/labeling_guideline.md)
+Labeling rules: [data-science/labeling/labeling_guideline.md](data-science/labeling/labeling_guideline.md)
 
 </details>
 
@@ -206,7 +206,7 @@ Labeling rules: [docs/labeling_guideline.md](docs/labeling_guideline.md)
 | Source | How | Size <sub>(surveyed 2026-12-04)</sub> | Labeled | Purpose |
 |---|---|---|:---:|---|
 | <img src="https://img.shields.io/badge/-UIT--ViSFD-FFD21E?logo=huggingface&logoColor=black" alt=""> | Hugging Face `visolex/ViSFD` (fallback: GitHub `LuongPhan/UIT-ViSFD`) | **11,122** comments<br><sub>train 7,786 · dev 1,112 · test 2,224</sub> | <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> | Main training set |
-| <img src="https://img.shields.io/badge/-Tiki-1A94FF" alt=""> | Public JSON API, `python -m crawler tiki` | **38,274** unique reviews, 783 products<br><sub>17,584 with text · 13,762 after cleaning</sub> | <img src="docs/assets/icons/status-no.svg" width="18" height="18" alt=""> | New-domain test, labeling pool, trends |
+| <img src="https://img.shields.io/badge/-Tiki-1A94FF" alt=""> | Public JSON API, `python -m clarivo_crawler tiki` | **38,274** unique reviews, 783 products<br><sub>17,584 with text · 13,762 after cleaning</sub> | <img src="docs/assets/icons/status-no.svg" width="18" height="18" alt=""> | New-domain test, labeling pool, trends |
 | <img src="https://img.shields.io/badge/-Shopee-EE4D2D" alt=""> <img src="https://img.shields.io/badge/-Lazada-0F146D" alt=""> | Product pages saved with Playwright | not collected yet | <img src="docs/assets/icons/status-no.svg" width="18" height="18" alt=""> | Cross-source comparison |
 
 > [!NOTE]
@@ -231,7 +231,7 @@ Labeling rules: [docs/labeling_guideline.md](docs/labeling_guideline.md)
 | Model | UIT test macro F1 | Tiki test macro F1 | Notes |
 |---|:---:|:---:|---|
 | Bi-LSTM + fastText <sub>(UIT-ViSFD paper)</sub> | aspect 84.48% · sentiment 63.06% | — | reported by the dataset authors; metric definitions differ from ours |
-| TF-IDF + LR | 0.538 <sub>preliminary</sub> | TBD | first run of `notebooks/uit/06`, before teencode extension |
+| TF-IDF + LR | 0.538 <sub>preliminary</sub> | TBD | first run of `data-science/notebooks/uit/06`, before teencode extension |
 | PhoBERT-base | TBD | TBD | baseline |
 | **Qwen3.5-2B + LoRA** | TBD | TBD | main model |
 | Qwen3.5-4B + QLoRA | TBD | TBD | if VRAM allows |
@@ -244,12 +244,34 @@ Labeling rules: [docs/labeling_guideline.md](docs/labeling_guideline.md)
 # 1. Environment
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-pip install -e .                     # installs the clarivo package from src/
+make install                         # = pip install -r requirements.txt && pip install -e .
 
-# 2. Notebooks
-jupyter lab                          # open notebooks/uit/01_load_and_inspect.ipynb first
+# 2. Check
+python -c "import clarivo, clarivo_crawler; print('ok')"
+make test                            # pytest
+make lint                            # ruff
+
+# 3. Notebooks
+jupyter lab                          # open data-science/notebooks/uit/01_load_and_inspect.ipynb first
 ```
+
+`pip install -e .` installs two packages in editable mode: `clarivo` (from `shared/`) and `clarivo_crawler` (from `data-engineering/crawlers/`). Data lives in `data/` (gitignored); every path is defined in `configs/paths.yaml`.
+
+<details>
+<summary><b>Without make</b> (Windows)</summary>
+
+<br>
+
+`make` is not installed on Windows by default. Run the commands behind each target directly:
+
+| Target | Command |
+|---|---|
+| `make install` | `pip install -r requirements.txt` then `pip install -e .` |
+| `make crawl` | `python -m clarivo_crawler tiki` |
+| `make lint` | `python -m ruff check shared data-engineering scripts tests` |
+| `make test` | `python -m pytest` |
+
+</details>
 
 <details>
 <summary><b>Crawling data</b></summary>
@@ -259,20 +281,21 @@ jupyter lab                          # open notebooks/uit/01_load_and_inspect.ip
 Run from the repo root, **one crawler process per output folder at a time**.
 
 ```bash
-python -m crawler --help
-python -m crawler tiki -c 1789                         # one Tiki category, all pages and reviews
-python -m crawler tiki --limit 5 --max-review-pages 1  # quick test
-playwright install chromium                            # once, for Shopee/Lazada
-python -m crawler login shopee                         # log in once; session kept in .browser-profile/
-python -m crawler shopee                               # save HTML for URLs in crawler/shopee_crawler/urls.txt
+python -m clarivo_crawler --help
+python -m clarivo_crawler tiki -c 1789                         # one Tiki category, all pages and reviews
+python -m clarivo_crawler tiki --limit 5 --max-review-pages 1  # quick test
+playwright install chromium                                    # once, for Shopee/Lazada
+python -m clarivo_crawler login shopee                         # log in once; session kept in .browser-profile/
+python -m clarivo_crawler shopee                               # save HTML for URLs in shopee_crawler/urls.txt
+make crawl CRAWL_ARGS="tiki -c 1789"                           # same thing through make
 ```
 
-All options: [crawler/README.md](crawler/README.md)
+Output goes to `data/<site>/` (override with `--data-dir`). All options: [data-engineering/crawlers/clarivo_crawler/README.md](data-engineering/crawlers/clarivo_crawler/README.md)
 
 </details>
 
 > [!TIP]
-> On Python 3.15, `underthesea` has no wheel yet and is skipped automatically; current notebooks do not need it. Setup details and common errors: [notebooks/README.md](notebooks/README.md).
+> On Python 3.15, `underthesea` has no wheel yet and is skipped automatically; current notebooks do not need it. Setup details and common errors: [data-science/notebooks/README.md](data-science/notebooks/README.md).
 
 <a id="repository-structure"></a>
 
@@ -283,31 +306,33 @@ All options: [crawler/README.md](crawler/README.md)
 
 ```text
 clarivo-review-insights/
-├── crawler/                  # Data collection: python -m crawler
-│   ├── core/                 #    settings, models, HTTP client with retry, writers, resume state
-│   ├── common/               #    site profiles + Playwright HTML saver
-│   ├── tiki_crawler/         #    Tiki API, mapper, crawler, categories.json
-│   ├── shopee_crawler/       #    profile + urls.txt
-│   └── lazada_crawler/       #    profile + urls.txt
-├── src/clarivo/              # Shared library (pip install -e .)
-│   ├── config.py             #    configs/paths.yaml → absolute paths
-│   ├── aspects.py            #    Aspect / Polarity enums
-│   ├── schemas.py            #    UnifiedReview, AspectLabel
-│   ├── text/                 #    normalize.py, teencode.py
-│   ├── data/                 #    uit_loader, uit_labels, tiki_loader, sampling, export
-│   └── baselines/            #    TF-IDF + LR
-├── configs/paths.yaml        # Every data path in one place
-├── notebooks/
-│   ├── uit/                  # UIT-ViSFD pipeline 01 → 06
-│   └── tiki/                 # Tiki EDA, cleaning, sampling
-├── docs/
-│   ├── assets/               # logo, banner
-│   ├── architecture.md
-│   ├── data_dictionary.md
-│   ├── labeling_guideline.md
-│   ├── tasks/                # one file per task + summary table
-│   └── reports/              # task reports + template
-├── storage/                  # data (gitignored)
+├── data-engineering/
+│   ├── crawlers/clarivo_crawler/  # python -m clarivo_crawler (Tiki API, Shopee/Lazada HTML)
+│   ├── processing/                # cleaning jobs (planned)
+│   └── pipelines/airflow/dags/    # Airflow DAGs (planned)
+├── data-science/
+│   ├── notebooks/
+│   │   ├── uit/                   # UIT-ViSFD pipeline 01 → 06
+│   │   ├── tiki/                  # Tiki EDA, cleaning, sampling
+│   │   └── compare/               # UIT vs Tiki (planned)
+│   └── labeling/                  # labeling_guideline.md
+├── machine-learning/
+│   ├── training/                  # baselines, Qwen LoRA (planned)
+│   └── evaluation/                # metrics, error analysis (planned)
+├── applications/
+│   ├── clarivo-ml-service/        # inference service (planned)
+│   ├── clarivo-core-api/          # business API (planned)
+│   └── clarivo-dashboard/         # web dashboard (planned)
+├── shared/clarivo/                # shared library: config, aspects, schemas, text, data, baselines
+├── platform/
+│   ├── docker/                    # Dockerfiles, compose (planned)
+│   └── ci/                        # CI config (planned)
+├── data/                          # all data, gitignored (tiki/, uit/, processed/, labeling/, logs/)
+├── configs/paths.yaml             # every data path in one place
+├── docs/                          # architecture, data dictionary, tasks, reports, assets
+├── scripts/                       # jsonl_to_csv.py, parquet_to_csv.py
+├── tests/                         # pytest smoke tests
+├── Makefile                       # install, crawl, lint, test
 ├── pyproject.toml
 └── requirements.txt
 ```
@@ -321,7 +346,7 @@ clarivo-review-insights/
 | | Member | Focus |
 |:---:|---|---|
 | <img src="docs/assets/icons/wrench.svg" width="20" height="20" alt=""> | **Member A** · Huỳnh Hậu | Data collection, data engineering, Tiki processing, model training, API, dashboard, Airflow |
-| <img src="docs/assets/icons/flask-conical.svg" width="20" height="20" alt=""> | **Member B** | UIT-ViSFD processing and analysis, text normalization, train/dev/test sets, baselines |
+| <img src="docs/assets/icons/flask-conical.svg" width="20" height="20" alt=""> | **Member B** · Hồ Văn Dinh | UIT-ViSFD processing and analysis, text normalization, train/dev/test sets, baselines |
 | <img src="docs/assets/icons/handshake.svg" width="20" height="20" alt=""> | **Both** | Labeling guideline, ~1,500 Tiki labels, evaluation, final report |
 
 **To Do → In Progress → Review → Done.** Every task lives in [docs/tasks/](docs/tasks/README.md), is tracked in Jira, and needs a report in [docs/reports/](docs/reports/README.md) before it is closed.
@@ -332,7 +357,7 @@ clarivo-review-insights/
 
 | Epic | Scope | Progress |
 |---|---|:---:|
-| **E1** Setup & Docs | Repo structure, `src/clarivo`, configs, docs | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> |
+| **E1** Setup & Docs | Repo structure, `shared/clarivo`, configs, docs | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> |
 | **E2** Data collection | Tiki crawler <img src="docs/assets/icons/status-done.svg" width="18" height="18" alt=""> · Shopee/Lazada · new phone sources | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> |
 | **E3** UIT-ViSFD | Notebooks 01–06 scaffolded, analysis by Member B | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> |
 | **E4** Tiki processing | EDA, cleaning, sampling notebooks; more phone data needed | <img src="docs/assets/icons/status-progress.svg" width="18" height="18" alt=""> |
@@ -350,7 +375,7 @@ clarivo-review-insights/
 - <img src="docs/assets/icons/graduation-cap.svg" width="18" height="18" alt=""> **Research and education only**, no commercial use of collected reviews
 - <img src="docs/assets/icons/eye-off.svg" width="18" height="18" alt=""> **Anonymized**: reviewer names dropped; phone numbers, emails and URLs masked
 - <img src="docs/assets/icons/heart-handshake.svg" width="18" height="18" alt=""> **Respect sources**: polite request rates with random delays, no CAPTCHA bypassing, follow each site's terms
-- <img src="docs/assets/icons/ban.svg" width="18" height="18" alt=""> **No redistribution** of raw data: `storage/` is gitignored
+- <img src="docs/assets/icons/ban.svg" width="18" height="18" alt=""> **No redistribution** of raw data: `data/` is gitignored
 
 <details>
 <summary><img src="docs/assets/icons/book-open.svg" width="18" height="18" alt=""> <b>Citing UIT-ViSFD</b></summary>
@@ -381,7 +406,7 @@ For commercial use of the dataset, contact its authors (see the [dataset reposit
 
 ## <img src="docs/assets/icons/scale.svg" width="28" height="28" alt=""> Team & License
 
-**Huỳnh Hậu** (Member A) · **Member B** (TBD)
+**Huỳnh Hậu** (Member A) · **Hồ Văn Dinh** (Member B)
 
 License: **TBD**. UIT-ViSFD keeps its own license and citation requirements; Qwen3.5 models are Apache 2.0.
 
@@ -395,8 +420,8 @@ License: **TBD**. UIT-ViSFD keeps its own license and citation requirements; Qwe
 
 - **Dữ liệu:** UIT-ViSFD (11.122 bình luận có nhãn) để huấn luyện; 38.274 review Tiki (sau bỏ trùng) để đánh giá trên dữ liệu mới và gắn nhãn thêm.
 - **Mô hình chính:** `Qwen/Qwen3.5-2B` fine-tune LoRA, sinh JSON `[{"aspect", "polarity"}]`; baseline TF-IDF + LR và PhoBERT.
-- **Nhóm:** Member A lo thu thập dữ liệu, huấn luyện, API, dashboard; Member B lo dữ liệu UIT-ViSFD và baseline. Task ở `docs/tasks/`, báo cáo ở `docs/reports/`, theo dõi trên Jira.
-- **Bắt đầu:** tạo venv → `pip install -r requirements.txt` → `pip install -e .` → mở `notebooks/uit/01_load_and_inspect.ipynb`.
+- **Nhóm:** Member A (Huỳnh Hậu) lo thu thập dữ liệu, huấn luyện, API, dashboard; Member B (Hồ Văn Dinh) lo dữ liệu UIT-ViSFD và baseline. Task ở `docs/tasks/`, báo cáo ở `docs/reports/`, theo dõi trên Jira.
+- **Bắt đầu:** tạo venv → `pip install -r requirements.txt` → `pip install -e .` → mở `data-science/notebooks/uit/01_load_and_inspect.ipynb`.
 
 <div align="center">
 <br>

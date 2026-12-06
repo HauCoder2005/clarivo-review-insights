@@ -10,14 +10,14 @@
 HTML đã lưu cần được tách thành review theo schema `UnifiedReview` để dùng chung với Tiki/UIT.
 
 ## Việc cần làm (checklist)
-- [ ] Viết `src/clarivo/data/shopee_parser.py`, `lazada_parser.py`
+- [ ] Viết `shared/clarivo/data/shopee_parser.py`, `lazada_parser.py`
 - [ ] Tách: nội dung, số sao, ngày, phân loại sản phẩm; bỏ tên người viết
 - [ ] Notebook kiểm tra trên 20 trang mẫu
-- [ ] Lưu `storage/processed/shopee_reviews.parquet`, `lazada_reviews.parquet` (thêm vào paths.yaml)
+- [ ] Lưu `data/processed/shopee_reviews.parquet`, `lazada_reviews.parquet` (thêm vào paths.yaml)
 
 ## Input / Output (đường dẫn cụ thể)
-- **Input:** `storage/shopee/html/`, `storage/lazada/html/`
-- **Output:** `storage/processed/{shopee,lazada}_reviews.parquet`
+- **Input:** `data/shopee/html/`, `data/lazada/html/`
+- **Output:** `data/processed/{shopee,lazada}_reviews.parquet`
 
 ## Definition of Done
 - [ ] Parser chạy trên toàn bộ HTML đã lưu không lỗi

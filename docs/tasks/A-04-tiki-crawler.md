@@ -7,7 +7,7 @@
 **Trạng thái:** Done · **Labels:** `member-a`, `e2-data-collection` · **Mở khoá cho:** [A-08](A-08-tiki-eda.md)
 
 ## Bối cảnh
-Crawler `python -m crawler tiki` đã chạy. Ghi nhận kết quả thật để các task sau dùng đúng số liệu.
+Crawler `python -m clarivo_crawler tiki` đã chạy. Ghi nhận kết quả thật để các task sau dùng đúng số liệu.
 
 ## Việc cần làm (checklist)
 - [x] Ghi nhận số liệu: 67.415 dòng review, sau bỏ trùng còn **38.274 review / 783 sản phẩm**
@@ -16,8 +16,8 @@ Crawler `python -m crawler tiki` đã chạy. Ghi nhận kết quả thật đ�
 - [x] Viết báo cáo
 
 ## Input / Output (đường dẫn cụ thể)
-- **Input:** `crawler/`
-- **Output:** `storage/tiki/reviews.jsonl`, `products.jsonl`, `state.json`
+- **Input:** `data-engineering/crawlers/clarivo_crawler/`
+- **Output:** `data/tiki/reviews.jsonl`, `products.jsonl`, `state.json`
 
 ## Definition of Done
 - [x] Báo cáo A-04 có bảng số liệu và hạn chế

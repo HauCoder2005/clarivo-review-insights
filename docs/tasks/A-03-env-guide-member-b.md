@@ -10,17 +10,17 @@
 Member B chỉ cần mở notebook và làm theo, không cần biết crawler. Cần hướng dẫn cài đặt chạy được ngay lần đầu.
 
 ## Việc cần làm (checklist)
-- [ ] Viết mục Getting started trong `notebooks/README.md` (Windows + Linux)
+- [ ] Viết mục Getting started trong `data-science/notebooks/README.md` (Windows + Linux)
 - [ ] Ghi chú Python 3.15: `underthesea` chưa có wheel, dùng Python 3.13/3.14 nếu cần
 - [ ] Cùng Member B cài thử trên máy của B
 - [ ] Mời Member B vào Jira project CLV
 
 ## Input / Output (đường dẫn cụ thể)
 - **Input:** `requirements.txt`, `pyproject.toml`
-- **Output:** `notebooks/README.md` (mục cài đặt)
+- **Output:** `data-science/notebooks/README.md` (mục cài đặt)
 
 ## Definition of Done
-- [ ] Member B mở và chạy được cell setup của `notebooks/uit/01`
+- [ ] Member B mở và chạy được cell setup của `data-science/notebooks/uit/01`
 - [ ] Member B có tài khoản Jira
 - [ ] Đã viết báo cáo và chuyển Jira sang Done
 

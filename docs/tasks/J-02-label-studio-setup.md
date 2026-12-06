@@ -12,11 +12,11 @@ Gắn nhãn bằng Label Studio chạy local, cấu hình theo 10 khía cạnh �
 ## Việc cần làm (checklist)
 - [ ] `pip install label-studio` (môi trường riêng)
 - [ ] Tạo labeling config: mỗi khía cạnh một nhóm Choices (none/positive/neutral/negative)
-- [ ] Import `storage/labeling/tiki_labeling_tasks.json`
+- [ ] Import `data/labeling/tiki_labeling_tasks.json`
 - [ ] Tạo 2 tài khoản, chia task theo cột `assignee`
 
 ## Input / Output (đường dẫn cụ thể)
-- **Input:** `storage/labeling/tiki_labeling_tasks.json`
+- **Input:** `data/labeling/tiki_labeling_tasks.json`
 - **Output:** Project Label Studio, file config XML lưu tại `configs/label_studio.xml`
 
 ## Definition of Done

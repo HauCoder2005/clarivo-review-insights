@@ -16,7 +16,7 @@ Mô hình chính: `Qwen/Qwen3.5-2B` (Apache 2.0), fine-tune LoRA để sinh JSON
 - [ ] Đánh giá trên UIT test bằng cùng metric với baseline
 
 ## Input / Output (đường dẫn cụ thể)
-- **Input:** `storage/uit/processed/qwen_*.jsonl`
+- **Input:** `data/uit/processed/qwen_*.jsonl`
 - **Output:** Adapter LoRA trong `models/` (gitignored), metrics
 
 ## Definition of Done
