@@ -6,13 +6,13 @@
 
 **Trạng thái:** To Do · **Labels:** `member-a`, `e4-tiki-data` · **Mở khoá cho:** [A-10](A-10-select-for-labeling.md), [A-19](A-19-airflow-dag.md)
 
-**Notebook:** `data-science/notebooks/tiki/02_tiki_cleaning.ipynb`
+**Notebook:** `data-science/notebooks/tiki/03_cleaning_unified.ipynb`
 
 ## Bối cảnh
 Lọc rỗng/trùng/quá ngắn/quá dài, che PII, đưa về `UnifiedReview`. Lần chạy thử: 38.274 → 13.762 review.
 
 ## Việc cần làm (checklist)
-- [ ] Chạy `data-science/notebooks/tiki/02_tiki_cleaning.ipynb`
+- [ ] Chạy `data-science/notebooks/tiki/03_cleaning_unified.ipynb`
 - [ ] Quyết định giữ hay bỏ review ngắn có thông tin
 - [ ] Kiểm tra tay 30 review sau làm sạch
 
