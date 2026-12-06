@@ -6,13 +6,13 @@
 
 **Trạng thái:** To Do · **Labels:** `member-a`, `e4-tiki-data` · **Mở khoá cho:** [A-09](A-09-tiki-cleaning.md)
 
-**Notebook:** `data-science/notebooks/tiki/01_tiki_eda.ipynb`
+**Notebook:** `data-science/notebooks/tiki/02_eda.ipynb`
 
 ## Bối cảnh
 Hiểu dữ liệu Tiki thật (sau bỏ trùng) trước khi làm sạch và chọn mẫu gắn nhãn.
 
 ## Việc cần làm (checklist)
-- [ ] Chạy `data-science/notebooks/tiki/01_tiki_eda.ipynb`
+- [ ] Chạy `data-science/notebooks/tiki/02_eda.ipynb`
 - [ ] Trả lời TODO, đặc biệt về độ đủ của review điện thoại
 
 ## Input / Output (đường dẫn cụ thể)
