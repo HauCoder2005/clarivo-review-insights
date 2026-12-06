@@ -10,13 +10,19 @@ tiki:
   categories: data-engineering/crawlers/clarivo_crawler/tiki_crawler/categories.json
   processed: data/processed/tiki_reviews.parquet
   labeling_dir: data/labeling              # file xuất cho Label Studio
+  labeled: data/labeled/tiki_labeled.parquet  # nhãn Tiki đã gộp (L-05a)
 
 uit:
   raw_dir: data/uit/raw                    # train/dev/test.parquet tải về
   processed_dir: data/uit/processed        # nhãn long/wide, tập huấn luyện
+
+splits_dir: data/splits                     # danh sách review_id mỗi tập (S-01)
+training_dir: data/training                 # tập huấn luyện wide + JSONL (S-01)
 
 reports:
   member_a: docs/reports/member-a
   member_b: docs/reports/member-b
   figures_a: docs/reports/member-a/figures
   figures_b: docs/reports/member-b/figures
+  dinh: docs/reports/ho-van-dinh
+  figures_dinh: docs/reports/ho-van-dinh/figures
