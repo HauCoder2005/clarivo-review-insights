@@ -1,6 +1,6 @@
 # Data dictionary
 
-Số liệu khảo sát ngày 2026-12-04 trên máy của Member A. Chạy lại `data-science/notebooks/tiki/01_tiki_eda.ipynb` và `data-science/notebooks/uit/01_load_and_inspect.ipynb` để cập nhật.
+Số liệu khảo sát ngày 2026-12-04 trên máy của Member A. Chạy lại `data-science/notebooks/tiki/02_eda.ipynb` và `data-science/notebooks/uit/01_load_and_inspect.ipynb` để cập nhật.
 
 ## 1. Tiki (dữ liệu thô do crawler sinh ra)
 
@@ -31,7 +31,7 @@ Danh mục 1789 chủ yếu là điện thoại bàn (Panasonic), máy đọc s�
 - Độ dài (review có nội dung): trung vị 10 từ, p90 35 từ, lớn nhất 663 từ; 3.106 review < 3 từ; 14 review > 250 từ
 - 149 thương hiệu; nhiều sản phẩm nhất: TP-Link, Samsung, Xiaomi
 
-**Sau làm sạch** (`data-science/notebooks/tiki/02_tiki_cleaning.ipynb`): 38.274 → bỏ rỗng 17.584 → bỏ < 3 từ 14.478 → bỏ > 250 từ 14.464 → bỏ trùng nội dung **13.762**. Trong đó danh mục 1789 còn **154** review.
+**Sau làm sạch** (`data-science/notebooks/tiki/03_cleaning_unified.ipynb`): 38.274 → bỏ rỗng 17.584 → bỏ < 3 từ 14.478 → bỏ > 250 từ 14.464 → bỏ trùng nội dung **13.762**. Trong đó danh mục 1789 còn **154** review.
 
 ### Schema `reviews.jsonl`
 
